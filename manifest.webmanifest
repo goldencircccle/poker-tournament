@@ -1,0 +1,17 @@
+{
+  "name": "德州撲克錦標賽",
+  "short_name": "撲克錦標賽",
+  "description": "單人德州撲克多桌錦標賽(WSOP 結構、10 種原創電腦玩家)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#3A2414",
+  "theme_color": "#3A2414",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
