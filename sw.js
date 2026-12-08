@@ -32,7 +32,8 @@ self.addEventListener('fetch', (event) => {
   if (req.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const res = await fetch(req);
+        // no-cache:一定回網站確認(沒變只回 304)。不加的話會吃瀏覽器暫存,GitHub Pages 給 10 分鐘,更新後還看到舊版
+        const res = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' });
         const cache = await caches.open(CACHE);
         cache.put('./index.html', res.clone());
         return res;
