@@ -14,9 +14,7 @@
 <title>POKER FACE</title>
 <style>
 html,body{margin:0;height:100%;background:#3A2414;overflow:hidden;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#wrap{position:absolute;left:50%;top:50%;width:844px;height:390px;transform:translate(-50%,-50%) scale(var(--s,1))}
-#hint{position:fixed;left:0;right:0;top:8px;text-align:center;color:#FFE14D;font-size:14px;font-weight:700;display:none;z-index:50}
-@media (orientation:portrait){#hint{display:block}}
+#wrap{position:absolute;left:50%;top:50%;width:844px;height:390px;transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(var(--s,1))}
 button{font-family:inherit;cursor:pointer}
 button:disabled{cursor:default}
 .f{font-family:'Avenir Next Rounded','Arial Rounded MT Bold','Avenir Next',system-ui,sans-serif}
@@ -38,13 +36,13 @@ button:disabled{cursor:default}
 @keyframes spPop{0%{opacity:0;transform:translateY(-.5em) scale(.6)}60%{opacity:1;transform:translateY(.06em) scale(1.06)}100%{opacity:1;transform:none}}
 @keyframes spFloat{from{transform:translateY(0)}to{transform:translateY(-.08em)}}
 @keyframes spHop{0%,60%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(180deg)}}
+/* 手機直拿:載入畫面也轉 90 度用橫的顯示(和舞台一致,見 fit.ts);字級改以轉過後的寬高計算 */
+@media (orientation:portrait) and (pointer:coarse){#splash{top:50%;left:50%;right:auto;bottom:auto;width:100vh;height:100vw;transform:translate(-50%,-50%) rotate(90deg)}#splash .title{font-size:min(17vw,12vh)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .title span{opacity:1}}
 </style>
-  <script type="module" crossorigin src="./index-CP_S9If4.js"></script>
+  <script type="module" crossorigin src="./index-BsWFl4w7.js"></script>
 </head>
 <body>
-<div id="splash"><img class="bg" src="./splash-guff09WA.webp" alt=""><div class="title"><span class="w1">POKER</span><span class="w2">FACE</span></div><div class="chips"><i></i><i></i><i></i></div><div class="load">載入中…</div></div>
-<div id="hint">把手機橫過來玩</div>
-<div id="wrap"></div>
+<div id="splash"><img class="bg" src="./splash-guff09WA.webp" alt=""><div class="title"><span class="w1">POKER</span><span class="w2">FACE</span></div><div class="chips"><i></i><i></i><i></i></div><div class="load">載入中…</div></div><div id="wrap"></div>
 </body>
 </html>
