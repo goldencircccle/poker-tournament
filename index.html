@@ -7,11 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#3A2414">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="撲克錦標賽">
+<meta name="apple-mobile-web-app-title" content="POKER FACE">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
-<title>德州撲克錦標賽</title>
+<title>POKER FACE</title>
 <style>
 html,body{margin:0;height:100%;background:#3A2414;overflow:hidden;font-family:'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #wrap{position:absolute;left:50%;top:50%;width:844px;height:390px;transform:translate(-50%,-50%) scale(var(--s,1))}
@@ -20,10 +20,30 @@ html,body{margin:0;height:100%;background:#3A2414;overflow:hidden;font-family:'P
 button{font-family:inherit;cursor:pointer}
 button:disabled{cursor:default}
 .f{font-family:'Avenir Next Rounded','Arial Rounded MT Bold','Avenir Next',system-ui,sans-serif}
+/* 載入畫面:程式還沒下載完就顯示;main.ts 準備好後淡出移除(splash.ts) */
+#splash{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;overflow:hidden;background:#7BE6D6;transition:opacity .45s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash .bg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;transform-origin:78% 62%;animation:spBg 6s ease-in-out infinite alternate}
+#splash .title{position:absolute;left:6%;top:14%;font-family:'Arial Rounded MT Bold','Avenir Next Rounded','Avenir Next',system-ui,sans-serif;font-weight:900;font-size:min(17vh,12vw);line-height:.95;letter-spacing:.03em;text-shadow:.06em 0 0 #1B2340,-.06em 0 0 #1B2340,0 .06em 0 #1B2340,0 -.06em 0 #1B2340,.06em .06em 0 #1B2340,-.06em .06em 0 #1B2340,.06em -.06em 0 #1B2340,-.06em -.06em 0 #1B2340,0 .14em 0 rgba(27,35,64,.35)}
+#splash .title span{display:block;opacity:0;animation:spPop .7s cubic-bezier(.2,1.6,.4,1) .15s forwards,spFloat 2.4s ease-in-out 1s infinite alternate}
+#splash .title .w1{color:#FF7A1A}
+#splash .title .w2{color:#FFF4D6;margin-left:.5em;animation-delay:.35s,1.2s}
+#splash .chips{position:absolute;left:6.5%;top:62%;display:flex}
+#splash .chips i{width:26px;height:26px;margin-right:12px;border-radius:50%;box-sizing:border-box;border:5px dashed #FFF4D6;box-shadow:0 0 0 2px #1B2340,0 4px 0 2px rgba(27,35,64,.3);animation:spHop .9s ease-in-out infinite}
+#splash .chips i:nth-child(1){background:#D7263D}
+#splash .chips i:nth-child(2){background:#2E6FD8;animation-delay:.15s}
+#splash .chips i:nth-child(3){background:#FF7A1A;animation-delay:.3s}
+#splash .load{position:absolute;left:6.5%;top:calc(62% + 40px);font-size:15px;font-weight:900;letter-spacing:.12em;color:#FFF4D6;text-shadow:2px 0 0 #1B2340,-2px 0 0 #1B2340,0 2px 0 #1B2340,0 -2px 0 #1B2340}
+@keyframes spBg{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes spPop{0%{opacity:0;transform:translateY(-.5em) scale(.6)}60%{opacity:1;transform:translateY(.06em) scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes spFloat{from{transform:translateY(0)}to{transform:translateY(-.08em)}}
+@keyframes spHop{0%,60%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-14px) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .title span{opacity:1}}
 </style>
-  <script type="module" crossorigin src="./index-DwbmNuiZ.js"></script>
+  <script type="module" crossorigin src="./index-CP_S9If4.js"></script>
 </head>
 <body>
+<div id="splash"><img class="bg" src="./splash-guff09WA.webp" alt=""><div class="title"><span class="w1">POKER</span><span class="w2">FACE</span></div><div class="chips"><i></i><i></i><i></i></div><div class="load">載入中…</div></div>
 <div id="hint">把手機橫過來玩</div>
 <div id="wrap"></div>
 </body>

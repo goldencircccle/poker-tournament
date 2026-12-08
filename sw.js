@@ -4,7 +4,7 @@
  * 網頁本身:先上網拿最新版,拿不到(離線)才用存起來的;其他檔案(檔名帶雜湊、不會變):先用存起來的。
  * 存檔不在這裡,在瀏覽器的 localStorage(只在這支手機)。
  */
-const CACHE = 'poker-mtt-v1';
+const CACHE = 'poker-mtt-v2'; // v2:換了圖示與載入畫面,舊快取在 activate 時刪掉
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -15,7 +15,9 @@ self.addEventListener('install', (event) => {
     await cache.put('./', res.clone());
     await cache.put('./index.html', res);
     const refs = Array.from(html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g), (m) => m[1]);
-    await cache.addAll(Array.from(new Set([...refs, './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'])));
+    // 圖示檔名沒帶雜湊,換圖後要回網站拿,不能吃瀏覽器暫存的舊圖
+    const urls = Array.from(new Set([...refs, './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png']));
+    await cache.addAll(urls.map((u) => new Request(u, { cache: 'no-cache' })));
   })());
 });
 
